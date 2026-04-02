@@ -61,6 +61,7 @@ def evaluate_pair_on_window(
         notional=float(backtest_cfg["notional_per_trade"]),
         transaction_cost=float(backtest_cfg["transaction_cost"]),
         entry_mode=str(pairs_cfg.get("entry_mode", "cross")),
+        slippage_bps=float(backtest_cfg.get("slippage_bps", 0.0)),
     )
 
 
@@ -132,4 +133,5 @@ def rolling_beta_full_sample(
         notional=float(backtest_cfg["notional_per_trade"]),
         transaction_cost=float(backtest_cfg["transaction_cost"]),
         entry_mode=str(pairs_cfg.get("entry_mode", "cross")),
+        slippage_bps=float(backtest_cfg.get("slippage_bps", 0.0)),
     )

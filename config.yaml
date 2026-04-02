@@ -11,6 +11,7 @@ backtest:
   oos_start: "2024-01-01"
   oos_end: "2024-12-31"
   transaction_cost: 0.0005
+  slippage_bps: 0
   notional_per_trade: 10000
 
 pairs_trading:
@@ -28,6 +29,13 @@ pairs_trading:
   # Walk-forward hedge ratio: re-estimate OLS beta on past beta_lookback days every rebalance_every sessions
   beta_lookback: 252
   rebalance_every: 21
+
+portfolio_risk:
+  max_concurrent_positions: 5
+  max_drawdown_pct: 0.15
+  max_sector_positions: 2
+  daily_loss_limit: 500
+  total_capital: 100000
 
 execution:
   dry_run: true

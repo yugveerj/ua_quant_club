@@ -164,6 +164,7 @@ def backtest_pair(
     notional: float,
     transaction_cost: float,
     entry_mode: str = "cross",
+    slippage_bps: float = 0.0,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Backtest one pair using z-score entry / exit / stop rules.
 
@@ -234,7 +235,9 @@ def backtest_pair(
             )
             if should_exit:
                 tc_cost = 2 * notional * transaction_cost
-                net_pnl = unrealized - tc_cost
+                # Slippage: applied on entry and exit for both legs (4 fills)
+                slip_cost = 4 * notional * slippage_bps / 10_000.0
+                net_pnl = unrealized - tc_cost - slip_cost
                 cum_pnl += net_pnl
                 trades.append(
                     {
@@ -246,6 +249,7 @@ def backtest_pair(
                         "exit_z": round(z, 3),
                         "gross_pnl": round(unrealized, 2),
                         "tc_cost": round(tc_cost, 2),
+                        "slip_cost": round(slip_cost, 2),
                         "net_pnl": round(net_pnl, 2),
                         "stop_hit": abs(z) >= stop_z,
                         "hold_days": (date - entry_date).days,
@@ -274,6 +278,7 @@ def backtest_pair_rolling_beta(
     notional: float,
     transaction_cost: float,
     entry_mode: str = "cross",
+    slippage_bps: float = 0.0,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Backtest with hedge ratio re-estimated on a rolling past window (walk-forward style)."""
     p1, p2 = prices[t1], prices[t2]
@@ -339,7 +344,8 @@ def backtest_pair_rolling_beta(
             )
             if should_exit:
                 tc_cost = 2 * notional * transaction_cost
-                net_pnl = unrealized - tc_cost
+                slip_cost = 4 * notional * slippage_bps / 10_000.0
+                net_pnl = unrealized - tc_cost - slip_cost
                 cum_pnl += net_pnl
                 trades.append(
                     {
@@ -351,6 +357,7 @@ def backtest_pair_rolling_beta(
                         "exit_z": round(z, 3),
                         "gross_pnl": round(unrealized, 2),
                         "tc_cost": round(tc_cost, 2),
+                        "slip_cost": round(slip_cost, 2),
                         "net_pnl": round(net_pnl, 2),
                         "stop_hit": abs(z) >= stop_z,
                         "hold_days": (date - entry_date).days,
