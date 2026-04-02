@@ -1,0 +1,123 @@
+/Users/yugveer/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+======================================================================
+  FETCHING DATA: 2019-01-01 to 2024-12-31
+======================================================================
+Loaded 1509 trading days, 25 tickers
+Date range: 2019-01-02 to 2024-12-30
+
+======================================================================
+  COINTEGRATION SCAN (Bonferroni-corrected)
+======================================================================
+Bonferroni correction: OFF
+Number of pair tests: 50
+Alpha threshold: 0.05
+
+Total pairs tested: 50
+Cointegrated pairs: 2
+
+Pair                 Sector       Coint p    ADF p      Beta     Half-life 
+----------------------------------------------------------------------
+CVX/EOG              Energy       0.0164     0.0036     1.046    32.9d     
+GS/MS                Banks        0.0419     0.0109     3.442    36.0d     
+
+======================================================================
+  FULL-PERIOD BACKTEST (2019-2024) WITH PORTFOLIO RISK
+======================================================================
+Notional/trade: $10,000
+Transaction cost: 0.05%
+Slippage: 0.0 bps
+Max concurrent positions: 5
+Max drawdown threshold: 15%
+Max sector concentration: 2
+
+Entries blocked by risk manager: 71
+
+Pair                 Sector       Trades      Net P&L   Win Rate
+------------------------------------------------------------
+GS/MS                Banks        0        $     0.00        0%
+CVX/EOG              Energy       1        $  -510.60        0%
+
+======================================================================
+  RAW STRATEGY PERFORMANCE (no risk filters)
+======================================================================
+Total trades:       72
+Winning trades:     42 (58.3%)
+Stop-loss hits:     17 (23.6%)
+Gross P&L:          $   -132.85
+Net P&L:            $   -852.85
+Avg hold days:      18.8
+Profit factor:      0.98
+Win rate:           58.3%
+
+Regime                     Trades      Net P&L   Win Rate
+-------------------------------------------------------
+Pre-COVID (2019)               --           --         --
+COVID Crash (2020)             12 $ -10,104.36       50%
+Recovery/Bull (2021)           13 $  -3,219.78       54%
+Bear Market (2022)             15 $  10,425.70       60%
+Rally (2023)                   21 $  12,567.90       76%
+OOS (2024)                     11 $ -10,522.31       36%
+
+======================================================================
+  RISK-MANAGED PORTFOLIO RESULTS
+======================================================================
+Total trades:       1
+Winning trades:     0 (0.0%)
+Stop-loss hits:     0 (0.0%)
+Gross P&L:          $   -500.60
+Transaction costs:  $     10.00
+Slippage costs:     $      0.00
+Net P&L:            $   -510.60
+Avg hold days:      50.0
+Profit factor:      0.00
+
+Sharpe ratio:       -0.631
+Sortino ratio:      -0.7588
+Calmar ratio:       -0.0339
+Max drawdown:       -15.46%
+
+Final equity:       $ 99,489.40
+Peak equity:        $100,000.00
+Max drawdown (RM):  0.51%
+Trading halted:     True
+Halt reason:        Daily loss limit $500 breached (today: $-511)
+
+======================================================================
+  REGIME ANALYSIS
+======================================================================
+
+Regime                     Trades      Net P&L   Win Rate  Avg P&L/Trade   Stops
+--------------------------------------------------------------------------------
+Pre-COVID (2019)               --           --         --             --      --
+COVID Crash (2020)              1 $    -510.60        0% $      -510.60       0
+Recovery/Bull (2021)           --           --         --             --      --
+Bear Market (2022)             --           --         --             --      --
+Rally (2023)                   --           --         --             --      --
+OOS (2024)                     --           --         --             --      --
+
+======================================================================
+  COST IMPACT ANALYSIS
+======================================================================
+Gross P&L (no costs):     $   -132.85
+After transaction costs:  $   -852.85  (TC drag: $  720.00)
+After TC + slippage:      $   -852.85  (slip drag: $    0.00)
+Total cost drag:          $    720.00  (542.0% of gross)
+
+Costs turned a $-132.85 gross P&L into $-852.85 net — 
+Strategy loses money even before costs.
+
+======================================================================
+  FINAL VERDICT
+======================================================================
+
+Strengths:
+  + Good win rate (58%)
+
+Concerns:
+  - Profit factor below 1 (0.98) — losers outweigh winners
+  - Strategy loses $853 net of costs over full period
+  - Out-of-sample (2024) loses $10,522 — poor generalization
+
+Overall: NOT recommended for live trading without significant improvements.
